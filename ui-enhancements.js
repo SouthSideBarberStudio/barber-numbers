@@ -1,45 +1,41 @@
 (()=>{
-  const $=id=>document.getElementById(id);
-  const ICON='./Icono%20de%20barber%C3%ADa%20y%20crecimiento%20financiero%20(1).png?v=6';
-  const css=`
-  main{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
-  .brandbar .logo{object-fit:cover;border-radius:14px}
-  .tabs{position:fixed!important;z-index:20;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(820px,calc(100% - 24px));margin:0!important;padding:7px!important;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:rgba(7,15,25,.94)!important;border:1px solid #2a3a4d!important;border-radius:18px!important;box-shadow:0 12px 35px #0009;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-  .tabs button{padding:7px 3px!important;font-size:10px!important;display:flex;flex-direction:column;align-items:center;gap:3px}.tabs button .nav-icon{font-size:19px;line-height:1}.tabs button.on{background:transparent!important;color:#66b2ff!important;box-shadow:none!important}.tabs button:not(.on){color:#9aacc0}
-  #homeDashboard{margin:10px 0 18px}.home-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:2px 2px 12px}.home-head h1{font-size:22px;margin:0 0 4px}.home-head p{font-size:12px;color:#9aacc0;margin:0}.home-month{max-width:145px;border:1px solid #35516c;border-radius:10px;padding:8px;background:rgba(10,27,43,.9);color:#f3f7fc;font:inherit;font-size:12px}
-  .home-balance{padding:18px;border:1px solid rgba(111,153,187,.23);border-radius:20px;background:linear-gradient(145deg,rgba(18,47,70,.96),rgba(8,24,39,.94));box-shadow:0 14px 32px #0003;overflow:hidden}.home-eyebrow{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:#9aacc0}.home-total{font-size:clamp(29px,8vw,42px);font-weight:800;letter-spacing:-.04em;margin:5px 0 3px;font-variant-numeric:tabular-nums}.home-change{display:flex;align-items:center;gap:6px;min-height:21px;font-size:12px;color:#aab8c8}.home-change.up{color:#32d583}.home-change.down{color:#ff858a}.home-spark{width:100%;height:86px;margin-top:8px;display:block}.home-legend{display:flex;gap:16px;margin-top:4px;font-size:10px;color:#aab8c8}.home-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#39a4ff}.home-legend .prev i{background:#8495a8}
-  .weekday-card{margin-top:11px;padding:16px 14px 13px;border:1px solid rgba(111,153,187,.2);border-radius:18px;background:rgba(10,27,43,.9);overflow:hidden}.weekday-head h2{font-size:16px;margin:0 0 4px}.weekday-head p{font-size:11px;color:#9aacc0;margin:0}.weekday-chart{display:block;width:100%;height:auto;min-height:190px;margin-top:10px}.weekday-chart text{font-family:inherit;fill:#9aacc0;font-size:10px}.weekday-legend{display:flex;flex-wrap:wrap;gap:7px 13px;color:#aab8c8;font-size:10px;margin:4px 2px 0}.weekday-legend span{white-space:nowrap}.weekday-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}.weekday-insight{display:flex;justify-content:space-between;gap:8px;border-top:1px solid rgba(111,153,187,.17);padding-top:10px;margin-top:10px;color:#aab8c8;font-size:11px}.weekday-insight strong{color:#f3f7fc}.home-empty{padding:20px 14px;text-align:center;color:#9aacc0;font-size:12px}
-  @media(min-width:700px){#homeDashboard{max-width:900px;margin-inline:auto}.home-spark{height:110px}.weekday-chart{max-height:300px}}
-  @media(prefers-reduced-motion:no-preference){#ink svg{animation:ink-drift 32s ease-in-out infinite alternate}@keyframes ink-drift{to{transform:scale(1.08) translate3d(-1.5%,1%,0)}}}
-  `;
-  const style=document.createElement('style');style.textContent=css;document.head.append(style);
-  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function restoreBackground(){const ink=$('ink');if(!ink)return;ink.innerHTML='<svg viewBox="0 0 1000 1300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="marbleBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="17"/></filter><linearGradient id="marbleTone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c5861"/><stop offset=".48" stop-color="#176b76"/><stop offset="1" stop-color="#253d69"/></linearGradient></defs><g fill="none" stroke="url(#marbleTone)" stroke-width="34" stroke-linecap="round" opacity=".48" filter="url(#marbleBlur)"><path d="M-160 210 C60 30 180 380 390 190 S720 20 940 210 1190 380 1260 150"/><path d="M-190 370 C20 180 210 540 430 360 S760 190 960 380 1160 550 1290 310"/><path d="M-180 560 C40 370 220 720 450 550 S770 370 990 570 1190 730 1290 500"/><path d="M-180 770 C60 570 240 920 470 750 S790 570 1010 760 1180 950 1300 710"/><path d="M-170 990 C60 790 250 1130 490 970 S810 780 1030 990 1190 1150 1300 920"/><path d="M-180 1190 C60 990 250 1320 490 1170 S810 980 1040 1190 1210 1350 1310 1110"/></g><g fill="none" stroke="#84c6bd" stroke-width="8" opacity=".13"><path d="M-160 210 C60 30 180 380 390 190 S720 20 940 210 1190 380 1260 150"/><path d="M-190 560 C40 370 220 720 450 550 S770 370 990 570 1190 730 1290 500"/><path d="M-170 990 C60 790 250 1130 490 970 S810 780 1030 990 1190 1150 1300 920"/></g></svg>';}
-  function setLogo(){const url=new URL(ICON,location.href).href;document.querySelectorAll('.brandbar .logo').forEach(img=>{if(img.src!==url)img.src=url;img.alt='Icono de barbería y crecimiento financiero'});}
-  function init(){
-    const app=$('appView'),tabs=app?.querySelector('.tabs');if(!app||!tabs)return false;
-    if(app.dataset.dashboardRestored==='true')return true;
-    app.dataset.dashboardRestored='true';setLogo();restoreBackground();
-    const existingWorkers=$('workers'),existingAdd=$('addWorker');
-    let home=$('homeDashboard');if(!home){home=document.createElement('section');home.id='homeDashboard';home.hidden=true;home.innerHTML='<div class="home-head"><div><h1>Inicio</h1><p>El pulso de tu barbería, de un vistazo.</p></div><input id="homeMonth" class="home-month" type="month" aria-label="Mes del resumen"></div><section class="home-balance"><div class="home-eyebrow">Balance actual · ingresos del mes</div><div class="home-total" id="homeBalance">—</div><div class="home-change" id="homeChange">Cargando comparación mensual…</div><svg id="homeSpark" class="home-spark" viewBox="0 0 600 100" role="img" aria-label="Comparativa de ingresos acumulados con el mes anterior"></svg><div class="home-legend"><span><i></i>Este mes</span><span class="prev"><i></i>Mes anterior</span></div></section><section class="weekday-card"><div class="weekday-head"><h2>Ingresos por día de la semana</h2><p id="weekdayCaption">Ingresos de lunes a sábado, apilados por semanas del mes.</p></div><div id="weekdayContent" class="home-empty">Cargando el resumen…</div></section>';app.insertBefore(home,app.firstChild);}
-    let staff=$('workersPanel');if(!staff){staff=document.createElement('section');staff.id='workersPanel';staff.hidden=true;staff.innerHTML='<div class="card"><h2 class="section-title">Empleados</h2><div id="staffMount"></div></div>';app.append(staff);}
-    const mount=$('staffMount')||staff.querySelector('.card');if(mount){if(existingWorkers&&existingWorkers.parentElement!==mount)mount.append(existingWorkers);if(existingAdd&&existingAdd.parentElement!==mount)mount.append(existingAdd);}
-    // Keep the pre-product navigation order: Home, Day, Week, Reports, Employees.
-    const defs=[['tabHome','⌂','Inicio'],['tabDay','◷','Día'],['tabWeek','▦','Semana'],['tabMonth','▤','Informes'],['tabWorkers','♙','Empleados']];
-    for(const [id,icon,label] of defs){let b=$(id);if(!b){b=document.createElement('button');b.type='button';b.id=id;}b.innerHTML=`<span class="nav-icon" aria-hidden="true">${icon}</span><span>${label}</span>`;b.setAttribute('aria-label',label);tabs.append(b);}
-    const tabMap={tabHome:'home',tabDay:'day',tabWeek:'week',tabMonth:'month',tabWorkers:'workers'};const original=window.showTab;let selected=`${new Date().getFullYear()}-${String(new Date().getMonth()+1).padStart(2,'0')}`,renderId=0;
-    function switchTab(which){home.hidden=which!=='home';staff.hidden=which!=='workers';for(const id of ['dayView','weekView','monthView']){const el=$(id);if(el)el.hidden=!['day','week','month'].includes(which)||id!==({day:'dayView',week:'weekView',month:'monthView'}[which]);}for(const [id,key] of Object.entries(tabMap))$(id)?.classList.toggle('on',key===which);if(['day','week','month'].includes(which)&&typeof original==='function')original(which);if(which==='home')renderDashboard();}
-    window.showTab=switchTab;
-    tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!tabMap[b.id])return;e.preventDefault();e.stopImmediatePropagation();switchTab(tabMap[b.id]);},true);
-    const picker=$('homeMonth');picker.value=selected;picker.addEventListener('change',()=>{selected=picker.value||selected;renderDashboard();});
-    function monthParts(ym){const [year,month]=ym.split('-').map(Number);return {year,month:month-1,days:new Date(year,month,0).getDate()};}
-    function moneyText(v){try{return money.format(Number(v)||0);}catch{return new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(Number(v)||0);}}
-    function rowsFor(ym){const p=monthParts(ym),data=typeof months!=='undefined'&&months[ym]||{},rows=[];for(let day=1;day<=p.days;day++){const key=`${p.year}-${String(p.month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`,record=data[key],income=record&&typeof totals==='function'?Number(totals(record).i)||0:0;rows.push({day,key,income,weekday:new Date(p.year,p.month,day,12).getDay()});}return rows;}
-    function line(values){const W=600,H=100,pad=8,max=Math.max(1,...values);return values.map((value,i)=>`${i?'L':'M'}${pad+i*(W-2*pad)/Math.max(1,values.length-1)},${H-pad-value/max*(H-2*pad)}`).join(' ');}
-    async function renderDashboard(){if(home.hidden)return;const id=++renderId,ym=selected,p=monthParts(ym),prevDate=new Date(p.year,p.month-1,1,12),prevYm=`${prevDate.getFullYear()}-${String(prevDate.getMonth()+1).padStart(2,'0')}`;try{if(typeof loadMonth==='function'){await loadMonth(ym);if(id!==renderId)return;await loadMonth(prevYm);if(id!==renderId)return;}const current=rowsFor(ym),previous=rowsFor(prevYm),today=new Date(),limit=ym===`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}`?today.getDate():p.days;let sum=0,prevSum=0;const currCurve=[],prevCurve=[];current.forEach((r,i)=>{sum+=i<limit?r.income:0;prevSum+=i<Math.min(limit,previous.length)?(previous[i]?.income||0):0;currCurve.push(sum);prevCurve.push(prevSum);});const currentTotal=currCurve[Math.max(0,limit-1)]||0,previousTotal=prevCurve[Math.max(0,Math.min(limit,previous.length)-1)]||0,delta=currentTotal-previousTotal;$('homeBalance').textContent=moneyText(currentTotal);const change=$('homeChange');change.className=`home-change ${delta>0?'up':delta<0?'down':''}`;change.innerHTML=previousTotal?`<b>${delta>=0?'▲':'▼'} ${Math.abs(delta/previousTotal*100).toFixed(1)}%</b><span>${delta>=0?'por encima':'por debajo'} del mismo periodo del mes anterior (${moneyText(previousTotal)})</span>`:'Sin ingresos del mes anterior para comparar.';const scale=Math.max(1,...currCurve,...prevCurve),plot=(arr,color,width)=>`<path d="${arr.slice(0,limit).map((v,i)=>`${i?'L':'M'}${8+i*584/Math.max(1,limit-1)},${92-v/scale*78}`).join(' ')}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;$('homeSpark').innerHTML=`<line x1="8" y1="92" x2="592" y2="92" stroke="#344b61"/>${plot(prevCurve,'#8495a8',2.5)}${plot(currCurve,'#39a4ff',3.5)}`;
-      const offset=(new Date(p.year,p.month,1,12).getDay()+6)%7,weekCount=Math.ceil((offset+p.days)/7),stacks=Array.from({length:6},()=>Array(weekCount).fill(0));current.forEach(r=>{const weekday=(r.weekday+6)%7;if(weekday<6)stacks[weekday][Math.floor((offset+r.day-1)/7)]=r.income;});const dayTotals=stacks.map(a=>a.reduce((s,v)=>s+v,0)),max=Math.max(1,...dayTotals),labels=['Lun','Mar','Mié','Jue','Vie','Sáb'],colors=['#1688f8','#32d583','#ffc857','#bd8cff','#ff7a85'];let grid='',bars='',legend='';for(let i=0;i<4;i++){const y=12+145*i/3;grid+=`<line x1="38" y1="${y}" x2="612" y2="${y}" stroke="#293f55"/><text x="33" y="${y+3}" text-anchor="end">${esc(moneyText(max*(1-i/3)))}</text>`;}for(let week=0;week<weekCount;week++)legend+=`<span><i style="background:${colors[week%colors.length]}"></i>Semana ${week+1}</span>`;for(let day=0;day<6;day++){let y=157;const x=48+day*94;for(let week=0;week<weekCount;week++){const value=stacks[day][week],h=value/max*130;if(value>0){y-=h;bars+=`<rect x="${x}" y="${y}" width="46" height="${h}" rx="4" fill="${colors[week%colors.length]}"><title>${labels[day]} · Semana ${week+1}: ${esc(moneyText(value))}</title></rect>`;}}bars+=`<text x="${x+23}" y="180" text-anchor="middle">${labels[day]}</text>`;}const strongest=dayTotals.indexOf(Math.max(...dayTotals)),positive=dayTotals.filter(v=>v>0),weakest=positive.length?dayTotals.indexOf(Math.min(...positive)):-1;$('weekdayCaption').textContent=`${new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric'}).format(new Date(p.year,p.month,1))} · columnas por día, apiladas por semanas.`;$('weekdayContent').innerHTML=`<svg class="weekday-chart" viewBox="0 0 620 195" role="img" aria-label="Ingresos por días de la semana, apilados por semanas">${grid}${bars}</svg><div class="weekday-legend">${legend}</div><div class="weekday-insight"><span>Día más fuerte: <strong>${dayTotals[strongest]>0?labels[strongest]+' · '+moneyText(dayTotals[strongest]):'—'}</strong></span><span>Día más flojo: <strong>${weakest>=0?labels[weakest]+' · '+moneyText(dayTotals[weakest]):'—'}</strong></span></div>${currentTotal===0?'<div class="home-empty">Aún no hay ingresos registrados este mes.</div>':''}`;
-      }catch(error){console.error('No se pudo cargar el resumen de inicio:',error);if(id===renderId){$('homeBalance').textContent='—';$('homeChange').textContent='No se pudo sincronizar el resumen.';$('weekdayContent').innerHTML='<div class="home-empty">No se pudieron cargar los datos del resumen. Comprueba la conexión.</div>';}}}
-    switchTab('home');return true;
-  }
-  let attempts=0;const timer=setInterval(()=>{if(init()||++attempts>120)clearInterval(timer);},100);
+  const BASE='https://cdn.jsdelivr.net/gh/SouthSideBarberStudio/barber-numbers@6e962c2c701cbab2fe8b567ea4ad78145b8e8151/ui-enhancements.js';
+  const baseScript=document.createElement('script');
+  baseScript.src=BASE;
+  baseScript.onload=()=>{
+    const $=id=>document.getElementById(id);
+    let tries=0,observer=null;
+    function foldWorkers(){
+      const list=$('workers');if(!list)return;
+      Array.from(list.querySelectorAll(':scope > .worker')).forEach((worker,index)=>{
+        if(worker.parentElement?.classList?.contains('worker-fold'))return;
+        const name=worker.querySelector('[data-worker-name]')?.value?.trim()||`Empleado ${index+1}`;
+        const details=document.createElement('details');
+        details.className='worker-fold';
+        const summary=document.createElement('summary');summary.textContent=name;
+        details.appendChild(summary);worker.before(details);details.appendChild(worker);
+      });
+    }
+    function setup(){
+      const app=$('appView'),tabs=app?.querySelector('.tabs'),workers=$('workers');
+      if(!app||!tabs||!$('tabHome')||!$('tabWorkers'))return false;
+      // Mantener dashboard y funcionalidades del commit previo a ventas de productos;
+      // aquí solo ajustamos el orden solicitado.
+      ['tabHome','tabWorkers','tabDay','tabWeek','tabMonth'].forEach(id=>{const b=$(id);if(b)tabs.appendChild(b)});
+      foldWorkers();
+      if(workers&&!observer){observer=new MutationObserver(foldWorkers);observer.observe(workers,{childList:true});}
+      if(!app.dataset.workerNameSync){
+        app.dataset.workerNameSync='true';
+        document.addEventListener('input',e=>{
+          if(!e.target?.matches?.('[data-worker-name]'))return;
+          const summary=e.target.closest('.worker-fold')?.querySelector(':scope > summary');
+          if(summary)summary.textContent=e.target.value.trim()||'Empleado';
+        });
+      }
+      return true;
+    }
+    const timer=setInterval(()=>{if(setup()||++tries>120)clearInterval(timer)},100);
+  };
+  baseScript.onerror=()=>console.error('No se pudo cargar el diseño base del dashboard.');
+  document.head.appendChild(baseScript);
 })();
