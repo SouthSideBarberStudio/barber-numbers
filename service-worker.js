@@ -1,5 +1,5 @@
-const CACHE='barber-numbers-v8';
-const ICON='./Icono%20de%20barber%C3%ADa%20y%20crecimiento%20financiero%20(1).png';
+const CACHE='barber-numbers-v9';
+const ICON='./Icono%20de%20barber%C3%ADa%20y%20crecimiento%20financiero%20(1).png?v=7';
 const SHELL=['./','./index.html','./manifest.webmanifest',ICON,'./icons/icon.svg','./ui-enhancements.js','./chart-tooltip.js'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
