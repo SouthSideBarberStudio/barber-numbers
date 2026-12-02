@@ -1,1 +1,34 @@
-const CACHE='barber-numbers-v7';const ICON='./Icono%20de%20barber%C3%ADa%20y%20crecimiento%20financiero%20(1).png';const SHELL=['./','./index.html','./manifest.webmanifest',ICON,'./icons/icon.svg','./ui-enhancements.js','./chart-tooltip.js'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(async r=>{if(!r.ok)return r;const html=await r.text();let injected=html;if(!injected.includes('ui-enhancements.js'))injected=injected.replace('</body>','<script src="./ui-enhancements.js?v=6"></script></body>');if(!injected.includes('chart-tooltip.js'))injected=injected.replace('</body>','<script src="./chart-tooltip.js?v=7"></script></body>');const response=new Response(injected,{status:r.status,statusText:r.statusText,headers:r.headers});caches.open(CACHE).then(c=>c.put('./index.html',response.clone()));return response}).catch(()=>caches.match('./index.html')));return}e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{if(res.ok)caches.open(CACHE).then(c=>c.put(e.request,res.clone()));return res}))) });
+const CACHE='barber-numbers-v8';
+const ICON='./Icono%20de%20barber%C3%ADa%20y%20crecimiento%20financiero%20(1).png';
+const SHELL=['./','./index.html','./manifest.webmanifest',ICON,'./icons/icon.svg','./ui-enhancements.js','./chart-tooltip.js'];
+self.addEventListener('install',event=>{
+  event.waitUntil((async()=>{
+    const cache=await caches.open(CACHE);
+    await Promise.allSettled(SHELL.map(url=>cache.add(url)));
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener('activate',event=>{
+  event.waitUntil((async()=>{
+    const keys=await caches.keys();
+    await Promise.all(keys.filter(key=>key.startsWith('barber-numbers-')&&key!==CACHE).map(key=>caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+self.addEventListener('fetch',event=>{
+  const request=event.request;
+  if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    try{
+      const response=await fetch(request);
+      if(response.ok)cache.put(request,response.clone());
+      return response;
+    }catch(error){
+      const cached=await cache.match(request);
+      if(cached)return cached;
+      if(request.mode==='navigate')return cache.match('./index.html');
+      throw error;
+    }
+  })());
+});
