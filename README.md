@@ -2,6 +2,12 @@
 
 Aplicación web progresiva (PWA) en español para registrar ingresos en efectivo/tarjeta, gastos, comisiones y resúmenes diarios, semanales y mensuales. Los datos se sincronizan entre dispositivos mediante Supabase.
 
+El neto registrado se calcula como **ingresos en efectivo + ingresos en tarjeta − gastos del negocio − comisiones**. Las comisiones ya están incluidas en las salidas totales y no se descuentan de nuevo. Es un resultado de los movimientos registrados, no el efectivo disponible ni el beneficio contable: no se registran el saldo inicial, el medio de pago de los gastos, las liquidaciones de tarjeta, impuestos ni otras salidas. El cierre diario muestra los cobros separados por efectivo y tarjeta, sin duplicarlos; no concilia el efectivo físico ni admite retiros o depósitos.
+
+Cada gasto se puede clasificar como fijo, variable o mixto (base fija más una parte ligada a la actividad). Los gastos históricos y las categorías desconocidas se conservan en el total y aparecen como «Sin clasificar» hasta que se elija una categoría; la clasificación no cambia el importe ni el neto.
+
+La pestaña «Día» presenta el resumen de la fecha elegida y accesos a «Gastos» y «Empleados». La pestaña «Gastos» muestra todos los gastos del mes seleccionado en paneles plegables con un resumen de fecha, concepto, tipo e importe; conserva la fecha de cada registro y permite añadir un gasto indicando su fecha. No migra ni duplica los datos diarios existentes.
+
 ## Activación necesaria de Supabase
 
 La interfaz ya apunta al proyecto Supabase indicado por el propietario y contiene una clave **publishable** (pública, no es una contraseña). Para completar la puesta en marcha:
