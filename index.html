@@ -262,6 +262,8 @@ document.addEventListener('change',e=>{
 document.addEventListener('focusout',e=>{
   const list=$('expenses');
   if(list.contains(e.target)&&!list.contains(e.relatedTarget)&&!$('expensesView').hidden)renderExpenses();
+  const workers=$('workers');
+  if(workers.contains(e.target)&&!workers.contains(e.relatedTarget))render();
 });
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');
@@ -275,5 +277,45 @@ document.addEventListener('click',e=>{
     if(!$('monthView').hidden&&monthDate===expenseDate.slice(0,7))renderMonth();
   }
 });
-async function startSession(u){user=u;$('authView').hidden=true;$('appView').hidden=false;status('Cargando datos sincronizados…');try{await loadConfig();await loadMonth(date.slice(0,7));status('Sincronización activa ✓');render();if(channel)await client.removeChannel(channel);channel=client.channel('ledger-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'ledger_documents',filter:`user_id=eq.${user.id}`},async payload=>{const row=payload.new;if(!row?.doc_key)return;const k=row.doc_key;if(k==='cfg'){cfg=row.data;localStorage.setItem(localKey(k),JSON.stringify(cfg));render()}else if(k.startsWith('m')){const m=k.slice(1);months[m]=row.data?.days||{};loaded.add(m);localStorage.setItem(localKey(k),JSON.stringify(row.data));if(date.startsWith(m))render();if(!$('expensesView').hidden&&expenseMonth===m){if($('expenses').contains(document.activeElement))refreshExpenseTotals();else renderExpenses()}if(!$('weekView').hidden)renderWeek();if(!$('monthView').hidden&&monthDate===m)renderMonth()}}).subscribe()}catch(e){console.error(e);status('No se pudieron cargar datos. Comprueba Supabase y las políticas RLS.')}}client.auth.onAuthStateChange((_event,session)=>{if(session?.user){if(user?.id!==session.user.id)startSession(session.user)}else{user=null;cfg={workers:[{id:'w1',name:'Trabajador 1',pct:0}]};months={};loaded.clear();$('appView').hidden=true;$('authView').hidden=false;if(channel){client.removeChannel(channel);channel=null}message('Inicia sesión con tu cuenta para acceder a las cuentas.')}});client.auth.getSession().then(({data,error})=>{if(error){$('authView').hidden=false;message(error.message);return}if(data.session)startSession(data.session.user);else $('authView').hidden=false});if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(console.error));
+async function startSession(u){
+  user=u;$('authView').hidden=true;$('appView').hidden=false;status('Cargando datos sincronizados…');
+  try{
+    await loadConfig();await loadMonth(date.slice(0,7));status('Sincronización activa ✓');render();
+    if(channel)await client.removeChannel(channel);
+    channel=client.channel('ledger-'+user.id)
+      .on('postgres_changes',{event:'*',schema:'public',table:'ledger_documents',filter:`user_id=eq.${user.id}`},async payload=>{
+        const row=payload.new;
+        if(!row?.doc_key)return;
+        const k=row.doc_key,editingWorkers=$('workers').contains(document.activeElement);
+        if(k==='cfg'){
+          cfg=row.data;localStorage.setItem(localKey(k),JSON.stringify(cfg));
+          if(editingWorkers)refreshTotals();else render();
+        }else if(k.startsWith('m')){
+          const m=k.slice(1);months[m]=row.data?.days||{};loaded.add(m);
+          localStorage.setItem(localKey(k),JSON.stringify(row.data));
+          if(date.startsWith(m)){if(editingWorkers)refreshTotals();else render()}
+          if(!$('expensesView').hidden&&expenseMonth===m){
+            if($('expenses').contains(document.activeElement))refreshExpenseTotals();
+            else renderExpenses();
+          }
+          if(!$('weekView').hidden)renderWeek();
+          if(!$('monthView').hidden&&monthDate===m)renderMonth();
+        }
+      }).subscribe();
+  }catch(e){console.error(e);status('No se pudieron cargar datos. Comprueba Supabase y las políticas RLS.')}
+}
+client.auth.onAuthStateChange((_event,session)=>{
+  if(session?.user){if(user?.id!==session.user.id)startSession(session.user)}
+  else{
+    user=null;cfg={workers:[{id:'w1',name:'Trabajador 1',pct:0}]};months={};loaded.clear();
+    $('appView').hidden=true;$('authView').hidden=false;
+    if(channel){client.removeChannel(channel);channel=null}
+    message('Inicia sesión con tu cuenta para acceder a las cuentas.')
+  }
+});
+client.auth.getSession().then(({data,error})=>{
+  if(error){$('authView').hidden=false;message(error.message);return}
+  if(data.session)startSession(data.session.user);else $('authView').hidden=false
+});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(console.error));
 </script></body></html>
